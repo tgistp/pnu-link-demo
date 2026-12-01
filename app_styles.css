@@ -1,3 +1,7 @@
+/* 시스템의 밝은 테마에서도 기본 화면과 브라우저 기본 컨트롤은 어둡게 표시합니다. */
+:root{color-scheme:dark;--pnu-background:#17191b;--pnu-surface:#292d31;--pnu-text:#f1f1f1}
+html,body,[data-testid='stApp'],[data-testid='stAppViewContainer'],[data-testid='stMain']{background-color:var(--pnu-background)!important;color:var(--pnu-text)!important}
+[data-testid='stHeader']{background-color:var(--pnu-background)!important}
 .block-container{max-width:1140px;padding-top:3.7rem}
 h1{font-size:1.7rem!important;letter-spacing:-.04em}h2{font-size:1.25rem!important}h3{font-size:1.05rem!important}
 .st-key-main_menu{border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent);padding-bottom:.4rem;margin-bottom:1rem}
