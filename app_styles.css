@@ -2,6 +2,39 @@
 :root{color-scheme:dark;--pnu-background:#17191b;--pnu-surface:#292d31;--pnu-text:#f1f1f1}
 html,body,[data-testid='stApp'],[data-testid='stAppViewContainer'],[data-testid='stMain']{background-color:var(--pnu-background)!important;color:var(--pnu-text)!important}
 [data-testid='stHeader']{background-color:var(--pnu-background)!important}
+/* 설정 파일이 적용되지 않거나 기본 Light 위젯이 선택된 경우도 같은 대비를 유지합니다. */
+[data-testid='stWidgetLabel'],[data-testid='stWidgetLabel'] *,[data-testid='stCheckbox'] label,[data-testid='stCheckbox'] label p,[data-testid='stRadio'] label,[data-testid='stRadio'] label p,.st-key-main_menu [data-testid='stRadioOption'],.st-key-main_menu [data-testid='stRadioOption'] p{color:var(--pnu-text)!important}
+.st-key-main_menu [data-testid='stRadioOption']{background-color:transparent!important}
+.st-key-main_menu [data-testid='stRadioOption']:hover{background-color:var(--pnu-surface)!important}
+[data-testid='stCaptionContainer'],[data-testid='stCaptionContainer'] p{color:#aeb7c0!important}
+button[kind='secondary'],button[kind='secondaryFormSubmit'],button[kind='tertiary']{background-color:var(--pnu-surface)!important;border-color:#41484f!important;color:var(--pnu-text)!important}
+button[kind='secondary']:hover,button[kind='secondaryFormSubmit']:hover,button[kind='tertiary']:hover{background-color:#343b41!important;border-color:#6b7b72!important}
+button[kind='primaryFormSubmit']{background:#1ed760!important;border-color:#1ed760!important;color:#06170c!important}
+button[kind] p{color:inherit!important}
+[data-testid='stExpander'] details{background-color:var(--pnu-background)!important;border-color:#41484f!important}
+[data-testid='stExpander'] summary{background-color:#1c2024!important;color:var(--pnu-text)!important}
+[data-testid='stExpander'] summary:hover{background-color:var(--pnu-surface)!important}
+[data-testid='stExpander'] summary p,[data-testid='stExpander'] summary svg{color:inherit!important}
+[data-testid='stTextInputRootElement'],[data-baseweb='input'],[data-baseweb='textarea'],[data-testid='stTextAreaRootElement'],[data-testid='stDateInput'] [role='group'],[data-testid='stTimeInput'] [role='group'],[data-testid='stSelectbox'] [role='group'],[data-testid='stSelectbox'] [data-baseweb='select']>div{background-color:var(--pnu-surface)!important;color:var(--pnu-text)!important}
+[data-testid='stTextInput'] input,[data-testid='stTextArea'] textarea,[data-testid='stNumberInput'] input,[data-testid='stDateInput'] input,[data-testid='stTimeInput'] input,[data-testid='stSelectbox'] input{background-color:transparent!important;color:var(--pnu-text)!important;caret-color:#1ed760!important}
+[data-testid='stTextInput'] input::placeholder,[data-testid='stTextArea'] textarea::placeholder,[data-testid='stSelectbox'] input::placeholder{color:#aeb7c0!important;opacity:1!important}
+[data-testid='stTextInput'] button,[data-testid='stDateInput'] button,[data-testid='stTimeInput'] button,[data-testid='stSelectbox'] button{color:var(--pnu-text)!important}
+[data-testid='stDateInput'] :has(>[data-testid='stDateInputField']),[data-testid='stTimeInput'] :has(>[data-testid='stTimeInputTimeDisplay']),[data-testid='stDateInputField'],[data-testid='stTimeInputTimeDisplay'],[data-testid='stDateInput'] :has(>[data-testid='stDateInputCalendarButton']),[data-testid='stDateInputCalendarButton']{background-color:var(--pnu-surface)!important;color:var(--pnu-text)!important}
+[data-testid='stDateInputField'] [data-type],[data-testid='stTimeInputTimeDisplay'] [data-type]{color:var(--pnu-text)!important}
+[data-testid='stDateInputField'] [role='spinbutton']:focus,[data-testid='stTimeInputTimeDisplay'] [role='spinbutton']:focus{background-color:#153b29!important;outline-color:#1ed760!important}
+[data-testid='stFileUploaderDropzone']{background-color:var(--pnu-surface)!important;color:var(--pnu-text)!important}
+[role='listbox'],[role='option'],[data-testid='stPopoverBody'],[role='dialog']{background-color:var(--pnu-background)!important;color:var(--pnu-text)!important}
+[role='option']:hover,[role='option'][data-focused='true']{background-color:var(--pnu-surface)!important}
+[role='option'][aria-selected='true']{background-color:#153b29!important}
+[role='dialog'] [role='grid'],[role='dialog'] [role='grid'] *,[role='dialog'] [role='heading'],[role='dialog'] button{color:var(--pnu-text)!important}
+[data-testid='stAlertContainer']:has([data-testid='stAlertContentInfo']){background-color:#193449!important}
+[data-testid='stAlertContentInfo'],[data-testid='stAlertContentInfo'] p{color:#8bc7ff!important}
+[data-testid='stAlertContainer']:has([data-testid='stAlertContentSuccess']){background-color:#153b29!important}
+[data-testid='stAlertContentSuccess'],[data-testid='stAlertContentSuccess'] p{color:#69e6a0!important}
+[data-testid='stAlertContainer']:has([data-testid='stAlertContentWarning']){background-color:#3c371d!important}
+[data-testid='stAlertContentWarning'],[data-testid='stAlertContentWarning'] p{color:#f5df88!important}
+[data-testid='stAlertContainer']:has([data-testid='stAlertContentError']){background-color:#3b242a!important}
+[data-testid='stAlertContentError'],[data-testid='stAlertContentError'] p{color:#ffb3bc!important}
 .block-container{max-width:1140px;padding-top:3.7rem}
 h1{font-size:1.7rem!important;letter-spacing:-.04em}h2{font-size:1.25rem!important}h3{font-size:1.05rem!important}
 .st-key-main_menu{border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent);padding-bottom:.4rem;margin-bottom:1rem}
