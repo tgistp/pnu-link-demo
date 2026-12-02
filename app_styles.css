@@ -6,7 +6,7 @@ html,body,[data-testid='stApp'],[data-testid='stAppViewContainer'],[data-testid=
 [data-testid='stWidgetLabel'],[data-testid='stWidgetLabel'] *,[data-testid='stCheckbox'] label,[data-testid='stCheckbox'] label p,[data-testid='stRadio'] label,[data-testid='stRadio'] label p,.st-key-main_menu [data-testid='stRadioOption'],.st-key-main_menu [data-testid='stRadioOption'] p{color:var(--pnu-text)!important}
 .st-key-main_menu [data-testid='stRadioOption']{background-color:transparent!important}
 .st-key-main_menu [data-testid='stRadioOption']:hover{background-color:var(--pnu-surface)!important}
-[data-testid='stCaptionContainer'],[data-testid='stCaptionContainer'] p{color:#aeb7c0!important}
+[data-testid='stCaptionContainer'],[data-testid='stCaptionContainer'] p{color:#aeb7c0!important;opacity:1!important}
 button[kind='secondary'],button[kind='secondaryFormSubmit'],button[kind='tertiary']{background-color:var(--pnu-surface)!important;border-color:#41484f!important;color:var(--pnu-text)!important}
 button[kind='secondary']:hover,button[kind='secondaryFormSubmit']:hover,button[kind='tertiary']:hover{background-color:#343b41!important;border-color:#6b7b72!important}
 button[kind='primaryFormSubmit']{background:#1ed760!important;border-color:#1ed760!important;color:#06170c!important}
@@ -35,6 +35,28 @@ button[kind] p{color:inherit!important}
 [data-testid='stAlertContentWarning'],[data-testid='stAlertContentWarning'] p{color:#f5df88!important}
 [data-testid='stAlertContainer']:has([data-testid='stAlertContentError']){background-color:#3b242a!important}
 [data-testid='stAlertContentError'],[data-testid='stAlertContentError'] p{color:#ffb3bc!important}
+/* 보조 조작부도 시스템 테마의 어두운 글자색을 상속하지 않도록 합니다. */
+[data-testid='stPagination'] button{background:transparent!important;color:var(--pnu-text)!important;border:1px solid transparent}
+[data-testid='stPagination'] button:not(:disabled):hover{background:var(--pnu-surface)!important;border-color:#6b7b72}
+[data-testid='stPagination'] button[aria-current='page']{background:#1ed760!important;color:#06170c!important;border-color:#1ed760}
+[data-testid='stPagination'] button:disabled{color:#aeb7c0!important;opacity:.65}
+[data-testid='stFileUploaderDropzoneInstructions'],[data-testid='stFileUploaderDropzoneInstructions'] span,[data-testid='stFileUploaderFileName'],[data-testid='stFileUploaderFileData']{color:#c4cbd0!important}
+[data-testid='stTooltipIcon'] button{color:#aeb7c0!important}
+[role='tooltip']{background:#292d31!important;color:var(--pnu-text)!important;border:1px solid #58616b}
+[role='tooltip'] p,[role='tooltip'] span{color:inherit!important}
+[data-testid='stSliderThumbValue']{background:var(--pnu-background)!important;color:var(--pnu-text)!important}
+[data-testid='stSliderThumbValue'] p,[data-testid='stSliderTickBar'] p{color:#c4cbd0!important}
+[data-testid='stSliderTickBar']{opacity:1!important}
+[data-testid='stCode'],[data-testid='stCode'] pre,[data-testid='stCode'] code{background:#202428!important;color:var(--pnu-text)!important}
+[data-testid='stTabs'] [role='tab']{color:#c4cbd0!important;background:transparent!important}
+[data-testid='stTabs'] [role='tab'][aria-selected='true']{color:#69e6a0!important}
+[data-testid='stTabs'] [role='tab'] p{color:inherit!important}
+[data-testid='stSkipToContent']:focus{background:#292d31!important;color:#8bc7ff!important}
+/* 선택한 날짜는 진한 글자, 선택할 수 없는 날짜는 회색 글자로 구분합니다. */
+[data-testid='stDateInputCalendar'] [role='gridcell'] [data-selected='true']{background:#1ed760!important;color:#06170c!important}
+[data-testid='stDateInputCalendar'] [role='gridcell'] [aria-disabled='true']{color:#aeb7c0!important;background:transparent!important}
+[data-testid='stDateInputCalendar'] [role='gridcell'] [role='button']:not([aria-disabled='true']):not([data-selected='true']):hover{background:#343b41!important}
+[data-testid='stDateInputCalendar'] [role='button'][data-focus-visible='true'],[data-testid='stPagination'] button:focus-visible{outline:2px solid #69e6a0!important;outline-offset:2px}
 .block-container{max-width:1140px;padding-top:3.7rem}
 h1{font-size:1.7rem!important;letter-spacing:-.04em}h2{font-size:1.25rem!important}h3{font-size:1.05rem!important}
 .st-key-main_menu{border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent);padding-bottom:.4rem;margin-bottom:1rem}
