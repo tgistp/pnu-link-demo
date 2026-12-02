@@ -21,6 +21,7 @@ import routing
 import ui_components
 from photo_editor import photo_inputs, prepare_upload, save_photos, remove_photos
 from recommendation_summary import reasons, photo_comparison_notice
+from report_time import default_range, parse_range
 
 st.set_page_config(
     page_title="PNU:LINK", layout="wide", initial_sidebar_state="collapsed"
@@ -991,6 +992,8 @@ def registration_complete():
         for key in list(st.session_state):
             if key.startswith(prefix):
                 del st.session_state[key]
+        if kind == "reports":
+            st.session_state.pop("report_time_initial", None)
         go_page("습득물 등록" if kind == "items" else "분실 신고 · 추천")
 
     a, b = st.columns(2)
@@ -1283,12 +1286,10 @@ with st.container(key="view_transition"):
                 help="눈에 보이는 단서를 적고, 여러 개라면 쉼표로 나누세요. 공개 등록 글과 표현이 같거나 AI가 의미가 비슷하다고 판단한 단서의 비율만큼 최대 20점을 받습니다.",
             )
             st.markdown("**2. 잃어버린 시간**")
-            a, b = st.columns(2)
-            d1 = a.date_input("분실 추정 시작 날짜", core.now().date())
-            t1 = a.time_input("분실 추정 시작 시각", time.min)
-            d2 = b.date_input("분실 추정 종료 날짜", core.now().date())
-            t2 = b.time_input(
-                "분실 추정 종료 시각", core.now().time(), key="report_end_clock"
+            # React 휠은 폼 안에서 동작하므로 시·분을 돌릴 때 페이지를 다시 실행하지 않습니다.
+            initial_time = st.session_state.setdefault("report_time_initial", default_range(core.now()))
+            time_selection = ui_components.time_range(
+                initial_time, key="report_time_selection"
             )
             report_time_error = st.empty()
             sent = st.form_submit_button("분실 신고 저장", type="primary")
@@ -1297,8 +1298,10 @@ with st.container(key="view_transition"):
             if not title.strip():
                 report_title_error.error("분실물 이름을 입력해 주세요.")
                 valid = False
-            if datetime.combine(d1, t1) > datetime.combine(d2, t2):
-                report_time_error.error("종료 시각을 시작 시각 이후로 지정해 주세요.")
+            try:
+                report_start, report_end = parse_range(time_selection)
+            except ValueError as exc:
+                report_time_error.error(str(exc))
                 valid = False
             if not valid:
                 st.stop()
@@ -1310,8 +1313,8 @@ with st.container(key="view_transition"):
                     category=category,
                     color=color,
                     keywords=keywords,
-                    start_at=datetime.combine(d1, t1).isoformat(),
-                    end_at=datetime.combine(d2, t2).isoformat(),
+                    start_at=report_start.isoformat(),
+                    end_at=report_end.isoformat(),
                     route=json.dumps(names, ensure_ascii=False),
                     radius=radius,
                 )

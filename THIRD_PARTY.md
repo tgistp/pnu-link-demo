@@ -1,5 +1,9 @@
 # React Bits 시작 화면
 
+분실 신고의 시간 선택에는 React Bits [Option Wheel](https://reactbits.dev/components/option-wheel)을 사용합니다.
+원본 커밋은 `ui/src/vendor/OPTION_WHEEL_COMMIT.txt`, 라이선스는 같은 폴더의 `OPTION_WHEEL_LICENSE.md`에 보관합니다.
+시간 선택에 맞게 접근성 이름과 선택 항목 연결을 보완했으며, 소리·외부 파일 요청 없이 앱 안에서 실행합니다.
+
 ## 로컬 AI 모델과 지도 데이터
 
 답변 의미 비교는 [Sentence Transformers multilingual MiniLM](https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2)의 [Xenova ONNX 변환](https://huggingface.co/Xenova/paraphrase-multilingual-MiniLM-L12-v2)을 사용합니다. Apache-2.0 전문·고정 리비전·파일 SHA-256은 `models/answer-minilm/`에 보관합니다. 모델은 CPU에서 로컬 실행하며 추론 API를 호출하지 않습니다.
