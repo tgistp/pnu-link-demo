@@ -7,7 +7,8 @@
   "notes": {
     "Y01": "OSM legacy name 의학전문대학원; current official name 경암의학관.",
     "Y09": "OSM 평생교육원 matched to official 나래관; school notice locates the institute in 나래관.",
-    "Y17": "OSM construction/site polygon centre. Site-level accuracy, not a surveyed building entrance."
+    "Y17": "OSM construction/site polygon centre. Site-level accuracy, not a surveyed building entrance.",
+    "Y15": "ABC센터 = 첨단의생명융합센터(산학융복합센터). 학교 Y15 안내와 OSM 건물 대조. 좌표는 건물 도형 중심이며 출입구 측량값이 아님."
   },
   "attribution": "© OpenStreetMap contributors, ODbL 1.0",
   "license": "https://www.openstreetmap.org/copyright",
@@ -92,6 +93,21 @@
       "osm_way": "1091787513",
       "coordinate_basis": "site-centroid",
       "source": "https://www.openstreetmap.org/way/1091787513"
+    },
+    {
+      "code": "Y15",
+      "name": "ABC센터",
+      "lat": 35.3254028,
+      "lon": 129.0055517,
+      "osm_way": "504124318",
+      "coordinate_basis": "building-centroid",
+      "source": "https://www.openstreetmap.org/way/504124318"
     }
-  ]
+  ],
+  "abc_center": {
+    "retrieved": "2026-12-03",
+    "official_alias": "https://ihis.pusan.ac.kr/bbs/bce/220/1452976/artclView.do",
+    "official_building": "https://sisul.pusan.ac.kr/sisul/42287/subview.do",
+    "geometry_api": "https://api.openstreetmap.org/api/0.6/way/504124318/full.json"
+  }
 }
